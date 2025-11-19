@@ -1,10 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
   const app = document.getElementById('app');
+<<<<<<< HEAD
 
   // Tạo form thêm task
   const form = document.createElement('form');
 
   const input = document.createElement('input');
+=======
+    // Tạo form thêm task
+  const form = document.createElement('form');
+    const input = document.createElement('input');
+>>>>>>> feature/task-list
   input.type = 'text';
   input.placeholder = 'Nhập công việc mới...';
   input.required = true;
@@ -24,5 +30,28 @@ document.addEventListener('DOMContentLoaded', () => {
   form.appendChild(prioritySelect);
   form.appendChild(button);
 
+<<<<<<< HEAD
+=======
+  // Tạo danh sách công việc
+  const taskList = document.createElement('ul');
+  taskList.id = 'task-list';
+>>>>>>> feature/task-list
   app.appendChild(form);
+  app.appendChild(taskList);
+
+  // Xử lý sự kiện submit form
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const taskText = input.value.trim();
+    if (taskText) {
+       addTask(taskText);
+       input.value = ";
+    }
+  });
+
+  function addTask(text) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    taskList.appendChild(li);
+  }
 });
